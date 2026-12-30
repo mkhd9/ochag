@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Шаурмичная «Очаг» в Махачкале. Меню, адрес и часы работы.">
+  <meta name="theme-color" content="#343737">
+  <title>Очаг — шаурмичная в Махачкале</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23303232'/%3E%3Cpath fill='%23ff9950' d='m17 4 10 17-4 6H9l-4-6 8-12-1 9 4 4 4-4-4-6z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="#main" aria-label="Очаг, начало страницы"><span class="brand-mark" aria-hidden="true"></span>Очаг</a>
+      <nav class="top-nav" aria-label="Главное меню">
+        <a href="#menu">Меню</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-rock" aria-hidden="true"></div>
+      <svg id="hearth-filter-source" class="hearth-filter" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="hearth-distortion" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".044 .021" numOctaves="2" seed="19" result="air">
+              <animate attributeName="baseFrequency" dur="6.8s" repeatCount="indefinite"
+                values=".044 .021; .046 .027; .036 .019; .049 .024; .040 .018; .044 .021"
+                keyTimes="0; .17; .33; .55; .76; 1" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="air" scale="10" xChannelSelector="R" yChannelSelector="G">
+              <animate attributeName="scale" dur="6.8s" repeatCount="indefinite"
+                values="7; 12; 10; 13; 6; 7" keyTimes="0; .17; .33; .55; .76; 1" />
+            </feDisplacementMap>
+          </filter>
+        </defs>
+      </svg>
+      <div class="frame hero-inner">
+        <div class="hero-content">
+          <h1 id="hero-title">
+            <span class="wordmark-text">Очаг</span>
+            <span class="wordmark-stage" aria-hidden="true">
+              <span class="hearth-glow"></span>
+              <span class="hearth-air"></span>
+              <span class="hearth-coals"></span>
+              <span class="wordmark">
+                <span class="wordmark-o"></span><span class="wordmark-ch"></span><span class="wordmark-a"></span><span class="wordmark-g"></span>
+              </span>
+            </span>
+          </h1>
+          <p>Шаурмичная в Махачкале</p>
+          <a class="action" href="#menu">Собрать заказ<span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="category-nav" aria-label="Разделы меню">
+      <div class="frame category-links">
+        <a href="#shawarma">Шаурма</a>
+        <a href="#snacks">Закуски</a>
+        <a href="#drinks">Напитки</a>
+        <a href="#combo">Комбо</a>
+      </div>
+    </nav>
+
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="frame">
+        <div class="menu-head">
+          <h2 id="menu-title">Меню</h2>
+        </div>
+        <div class="menu-layout">
+          <div class="categories">
+            <section class="category" id="shawarma" aria-labelledby="shawarma-title">
+              <h3 id="shawarma-title">Шаурма</h3>
+              <div class="menu-items" id="shawarma-items" tabindex="0" role="region" aria-labelledby="shawarma-title"></div>
+            </section>
+            <section class="category" id="snacks" aria-labelledby="snacks-title">
+              <h3 id="snacks-title">Закуски</h3>
+              <div class="menu-items" id="snacks-items" tabindex="0" role="region" aria-labelledby="snacks-title"></div>
+            </section>
+            <section class="category" id="drinks" aria-labelledby="drinks-title">
+              <h3 id="drinks-title">Напитки</h3>
+              <div class="menu-items" id="drinks-items" tabindex="0" role="region" aria-labelledby="drinks-title"></div>
+            </section>
+            <section class="category" id="combo" aria-labelledby="combo-title">
+              <h3 id="combo-title">Комбо</h3>
+              <div class="menu-items" id="combo-items" tabindex="0" role="region" aria-labelledby="combo-title"></div>
+            </section>
+          </div>
+          <aside id="order" class="order" tabindex="-1" aria-labelledby="order-title">
+            <div class="order-head">
+              <h3 id="order-title" tabindex="-1">Корзина</h3>
+              <button id="order-clear" class="order-clear" type="button" disabled>Очистить</button>
+            </div>
+            <p class="muted" id="order-empty">Добавьте позиции из меню.</p>
+            <ul id="order-items"></ul>
+            <div class="order-total">
+              <span>Итого <span id="order-count"></span></span>
+              <strong id="order-total"></strong>
+            </div>
+            <div id="order-nutrition"></div>
+            <form id="checkout" class="checkout" aria-labelledby="checkout-title" novalidate>
+              <h4 id="checkout-title">Оформление заказа</h4>
+              <label for="customer-name">Имя (обязательно)</label>
+              <input id="customer-name" name="customerName" autocomplete="name" aria-describedby="customer-name-error" required>
+              <p id="customer-name-error" class="checkout-field-error" hidden></p>
+
+              <label for="fulfillment">Способ получения</label>
+              <select id="fulfillment" name="fulfillment">
+                <option value="pickup">Самовывоз</option>
+                <option value="delivery">Доставка</option>
+              </select>
+
+              <div id="delivery-field" class="checkout-field" hidden>
+                <label for="delivery-address">Адрес (обязательно)</label>
+                <input id="delivery-address" name="deliveryAddress" autocomplete="street-address" aria-describedby="delivery-address-error" disabled>
+                <p id="delivery-address-error" class="checkout-field-error" hidden></p>
+              </div>
+
+              <label for="order-comment">Комментарий</label>
+              <textarea id="order-comment" name="comment" rows="2"></textarea>
+
+              <div class="checkout-actions">
+                <button type="submit">Заказать</button>
+                <button id="copy-order" type="button">Скопировать заказ</button>
+              </div>
+              <p id="checkout-status" class="checkout-status" role="status"></p>
+              <div id="manual-copy" class="checkout-field" hidden>
+                <label for="order-copy-text">Текст заказа для копирования</label>
+                <textarea id="order-copy-text" rows="5" readonly></textarea>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <p id="cart-feedback" class="cart-feedback" role="status"></p>
+
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="frame contacts-inner">
+        <h2 id="contacts-title">Контакты</h2>
+        <div class="contact-detail">
+          <h3>Адрес</h3>
+          <address>Махачкала<br>Имама Шамиля, 71</address>
+          <a class="map-link" href="https://yandex.ru/maps/?text=%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0%2C%20%D0%98%D0%BC%D0%B0%D0%BC%D0%B0%20%D0%A8%D0%B0%D0%BC%D0%B8%D0%BB%D1%8F%2C%2071">Открыть карту<span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="contact-detail">
+          <h3>Часы работы</h3>
+          <p class="hours"><time datetime="10:00">10:00</time>–<time datetime="23:00">23:00</time></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <a class="brand" href="#main" aria-label="Очаг, начало страницы"><span class="brand-mark" aria-hidden="true"></span>Очаг</a>
+      <small>Иллюстрации созданы с помощью ИИ<br>Учебный проект</small>
+    </div>
+  </footer>
+  <aside class="cart-bar" aria-label="Быстрый доступ к корзине">
+    <div class="frame cart-bar-inner">
+      <p><span id="cart-bar-count"></span><strong id="cart-bar-total"></strong></p>
+      <a id="cart-open" href="#order">Корзина</a>
+    </div>
+  </aside>
+</body>
+</html>
